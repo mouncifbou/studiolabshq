@@ -5,4 +5,8 @@ export const company = {
   email: "info@studiolabshq.com",
   website: "https://studiolabshq.com",
   legalEffectiveDate: "September 6, 2026",
+  /** Name and registered office exactly as on the Wyoming Articles of Organization */
+  legalName: "studiolabs LLC",
+  legalAddress: "1309 Coffeen Avenue STE 1200, Sheridan, WY 82801",
+  legalEmail: "moe@studiolabshq.com",
 };

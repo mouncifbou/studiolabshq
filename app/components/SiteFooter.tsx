@@ -22,6 +22,9 @@ export function SiteFooter() {
         <p>
           {company.address} · {company.phone} · {company.email}
         </p>
+        <p>
+          {`${company.legalName} is a Wyoming limited liability company. Registered office: ${company.legalAddress}. Legal and billing contact: ${company.legalEmail}`}
+        </p>
       </div>
     </footer>
   );
