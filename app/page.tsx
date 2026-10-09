@@ -182,7 +182,11 @@ export default function Home() {
           <p className="max-w-2xl leading-7 text-zinc-600 dark:text-zinc-400">
             Have a project in mind or a question about our services? Reach us
             using the details below and we will get back to you within one
-            business day.
+            business day, or{" "}
+            <Link href="/contact" className="underline hover:text-zinc-900 dark:hover:text-zinc-100">
+              send us a message through the contact form
+            </Link>
+            .
           </p>
           <dl className="grid max-w-2xl grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-[8rem_1fr]">
             <dt className="text-sm font-medium text-zinc-500 dark:text-zinc-500">

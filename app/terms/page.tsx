@@ -129,6 +129,26 @@ export default function TermsPage() {
 
           <section className="flex flex-col gap-3">
             <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+              SMS messaging terms
+            </h2>
+            <p>
+              By opting in on our contact form, you consent to receive SMS text
+              messages from {company.name} about your inquiry, project
+              updates, appointment reminders, and customer support. Message
+              frequency varies. Message and data rates may apply. Consent is
+              not a condition of purchase.
+            </p>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>To stop receiving messages, reply STOP at any time. You will receive one confirmation message and no further texts.</li>
+              <li>For help, reply HELP, email {company.email}, or call {company.phone}.</li>
+              <li>Carriers are not liable for delayed or undelivered messages.</li>
+              <li>Your mobile number is handled as described in our{" "}
+                <Link href="/privacy" className="underline">Privacy Policy</Link> and is never shared with third parties for marketing.</li>
+            </ul>
+          </section>
+
+          <section className="flex flex-col gap-3">
+            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
               Governing law
             </h2>
             <p>

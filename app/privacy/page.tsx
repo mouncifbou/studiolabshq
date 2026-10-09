@@ -112,6 +112,29 @@ export default function PrivacyPage() {
 
           <section className="flex flex-col gap-3">
             <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+              SMS and mobile communications
+            </h2>
+            <p>
+              If you provide your mobile number and check the consent box on our
+              contact form, you agree to receive SMS text messages from{" "}
+              {company.name} related to your inquiry, project updates,
+              appointment reminders, and customer support. Message frequency
+              varies. Message and data rates may apply. You can opt out at any
+              time by replying STOP to any message, and get help by replying
+              HELP or contacting {company.email}.
+            </p>
+            <p>
+              No mobile information will be shared with third parties or
+              affiliates for marketing or promotional purposes. Information
+              sharing to subcontractors in support services, such as customer
+              service, is permitted. All other use case categories exclude text
+              messaging originator opt-in data and consent; this information
+              will not be shared with any third parties.
+            </p>
+          </section>
+
+          <section className="flex flex-col gap-3">
+            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
               Third-party links
             </h2>
             <p>
