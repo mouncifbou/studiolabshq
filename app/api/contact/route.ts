@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import { company } from "../../company";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -23,16 +24,17 @@ export async function POST(request: NextRequest) {
 
   if (!name || !EMAIL_RE.test(email) || !message) return back("error=invalid");
 
-  const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) {
-    console.error("[contact] BREVO_API_KEY is not set; message from", email, "was not delivered");
+  const region = process.env.AWS_REGION || process.env.AWS_SES_REGION;
+  const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
+  const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
+  if (!region || !accessKeyId || !secretAccessKey) {
+    console.error("[contact] AWS SES credentials are not set; message from", email, "was not delivered");
     return back("error=config");
   }
 
   const to = process.env.CONTACT_TO_EMAIL || company.email;
-  // Must be a sender address verified in Brevo. Defaults to the company email.
+  // Must be an address on a domain verified in SES.
   const from = process.env.CONTACT_FROM_EMAIL || company.email;
-  const submittedAt = new Date().toISOString();
   const text = [
     `New contact form submission from ${company.website}/contact`,
     ``,
@@ -40,7 +42,7 @@ export async function POST(request: NextRequest) {
     `Email: ${email}`,
     `Phone: ${phone || "(not provided)"}`,
     `SMS consent: ${smsConsent ? "YES, opted in" : "no"}`,
-    `Submitted: ${submittedAt}`,
+    `Submitted: ${new Date().toISOString()}`,
     `IP: ${request.headers.get("x-forwarded-for") || "unknown"}`,
     ``,
     `Message:`,
@@ -49,22 +51,23 @@ export async function POST(request: NextRequest) {
 
   let ok = false;
   try {
-    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        sender: { name: "StudioLabs website", email: from },
-        to: [{ email: to }],
-        replyTo: { email, name },
-        subject: `Contact form: ${name}${smsConsent ? " (SMS opt-in)" : ""}`,
-        textContent: text,
+    const ses = new SESv2Client({ region, credentials: { accessKeyId, secretAccessKey } });
+    await ses.send(
+      new SendEmailCommand({
+        FromEmailAddress: `StudioLabs website <${from}>`,
+        Destination: { ToAddresses: [to] },
+        ReplyToAddresses: [`${name} <${email}>`],
+        Content: {
+          Simple: {
+            Subject: { Data: `Contact form: ${name}${smsConsent ? " (SMS opt-in)" : ""}`, Charset: "UTF-8" },
+            Body: { Text: { Data: text, Charset: "UTF-8" } },
+          },
+        },
       }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    ok = res.ok;
-    if (!res.ok) console.error("[contact] Brevo responded", res.status, await res.text().catch(() => ""));
+    );
+    ok = true;
   } catch (err) {
-    console.error("[contact] Brevo request failed", err);
+    console.error("[contact] SES send failed", err);
   }
 
   return ok ? back("sent=1") : back("error=send");
