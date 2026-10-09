@@ -30,6 +30,8 @@ export async function POST(request: NextRequest) {
   }
 
   const to = process.env.CONTACT_TO_EMAIL || company.email;
+  // Must be a sender address verified in Brevo. Defaults to the company email.
+  const from = process.env.CONTACT_FROM_EMAIL || company.email;
   const submittedAt = new Date().toISOString();
   const text = [
     `New contact form submission from ${company.website}/contact`,
@@ -51,7 +53,7 @@ export async function POST(request: NextRequest) {
       method: "POST",
       headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        sender: { name: "StudioLabs website", email: company.email },
+        sender: { name: "StudioLabs website", email: from },
         to: [{ email: to }],
         replyTo: { email, name },
         subject: `Contact form: ${name}${smsConsent ? " (SMS opt-in)" : ""}`,
