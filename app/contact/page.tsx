@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { company } from "../company";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -22,6 +23,7 @@ export default async function ContactPage({
   const params = await searchParams;
   const sent = params.sent === "1";
   const error = typeof params.error === "string" ? params.error : null;
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 
   return (
     <div className="flex flex-1 flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
@@ -49,7 +51,11 @@ export default async function ContactPage({
                   ? `We could not send your message right now. Please email us at ${company.email}.`
                   : error === "invalid"
                     ? "Please fill in your name, a valid email address, and a message."
-                    : `Something went wrong. Please try again or email ${company.email}.`}
+                    : error === "captcha"
+                      ? "We could not confirm you are human. Please try again."
+                      : error === "rate"
+                        ? `Too many messages from your connection. Please try again later or email ${company.email}.`
+                        : `Something went wrong. Please try again or email ${company.email}.`}
               </div>
             )}
 
@@ -98,6 +104,10 @@ export default async function ContactPage({
                 </span>
               </label>
 
+              {turnstileSiteKey && (
+                <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-size="flexible" />
+              )}
+
               <button
                 type="submit"
                 className="w-full rounded-md bg-zinc-900 px-5 py-3 text-base font-semibold text-white hover:bg-zinc-700 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
@@ -132,6 +142,9 @@ export default async function ContactPage({
       </main>
 
       <SiteFooter />
+      {turnstileSiteKey && (
+        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" async defer />
+      )}
     </div>
   );
 }
