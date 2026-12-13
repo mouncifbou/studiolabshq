@@ -73,6 +73,23 @@ const steps = [
   },
 ];
 
+const brands = [
+  {
+    name: "Tigmi Design",
+    description:
+      "Furniture designed and made in Morocco, sold online and paid for on delivery.",
+    url: "https://tigmidesign.ma",
+    label: "tigmidesign.ma",
+  },
+  {
+    name: "Growa",
+    description:
+      "Order management software for online stores that sell with cash on delivery.",
+    url: "https://growa.io",
+    label: "growa.io",
+  },
+];
+
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
@@ -175,6 +192,33 @@ export default function Home() {
             We keep teams small and communication direct, so every project gets
             the attention it needs from start to finish.
           </p>
+        </section>
+
+        <section id="brands" className="flex flex-col gap-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Our brands</h2>
+          <p className="max-w-2xl leading-7 text-zinc-600 dark:text-zinc-400">
+            Alongside client work, StudioLabs LLC owns and operates the
+            following brands.
+          </p>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {brands.map((brand) => (
+              <li
+                key={brand.name}
+                className="flex flex-col gap-2 rounded-lg border border-zinc-200 p-5 dark:border-zinc-800"
+              >
+                <h3 className="font-semibold">{brand.name}</h3>
+                <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                  {brand.description}
+                </p>
+                <a
+                  href={brand.url}
+                  className="text-sm underline hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  {brand.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="contact" className="flex flex-col gap-4">

@@ -18,6 +18,9 @@ export function SiteHeader() {
           <Link href="/#about" className="hover:text-zinc-900 dark:hover:text-zinc-100">
             About
           </Link>
+          <Link href="/#brands" className="hidden hover:text-zinc-900 sm:inline dark:hover:text-zinc-100">
+            Brands
+          </Link>
           <Link href="/contact" className="hover:text-zinc-900 dark:hover:text-zinc-100">
             Contact
           </Link>
